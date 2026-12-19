@@ -32,13 +32,13 @@
                         </a>
                     </li>
 
-                    {{-- TODO: wrap in @can('view departments') once spatie/laravel-permission is installed,
-                         and point href to route('departments.index') when that route exists. --}}
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('departments.*') ? 'active' : '' }}" href="#">
-                            <span class="nav-link-title">Departments</span>
-                        </a>
-                    </li>
+                    @can('view departments')
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('departments.*') ? 'active' : '' }}" href="#">
+                                <span class="nav-link-title">Departments</span>
+                            </a>
+                        </li>
+                    @endcan
                 </ul>
             </div>
         </div>
