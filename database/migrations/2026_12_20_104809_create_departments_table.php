@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->string('name');
             $table->text('description')->nullable();
             // constrained: must exist and can optionally name table
             // nullOnDelete: when parent entry deleted=>null
             $table->foreignId('branch_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('manager_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
+
+            $table->unique(['name', 'branch_id']);
         });
     }
 
