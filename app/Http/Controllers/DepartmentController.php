@@ -6,6 +6,7 @@ use App\Models\Branch;
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class DepartmentController extends Controller
 {
@@ -25,7 +26,7 @@ class DepartmentController extends Controller
     public function create()
     {
         $branches = Branch::orderBy('name')->get();
-        $managers = User::orderBy('name')->get();
+        $managers = User::permission('approve timesheets')->orderBy('name')->get();
 
         return view('departments.create', compact('branches', 'managers'));
         //
@@ -36,7 +37,17 @@ class DepartmentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'name' => [
+                'required', 'string', 'max:255',
+                Rule::unique('departments')->where('branch_id', $request->branch_id),
+            ],
+            'branch_id' => ['nullable', 'exists:branches,id'],
+            'manager_id' => ['nullable', Rule::in(User::permission('approve timesheets')->pluck('id'))],
+            'description' => ['nullable', 'string'], ]);
+        Department::create($data);
+
+        return redirect()->route('departments.index')->with('status', 'Department created.');
     }
 
     /**
