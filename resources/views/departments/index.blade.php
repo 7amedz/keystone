@@ -29,7 +29,15 @@
                         <td>{{ $department->manager?->name ?? '—' }}</td>
                         @can('manage departments')
                             <td>
-                                <a href="{{ route('departments.edit', $department) }}" class="btn btn-sm">Edit</a>
+                                <div class="btn-list flex-nowrap">
+                                    <a href="{{ route('departments.edit', $department) }}" class="btn btn-sm">Edit</a>
+                                    <form method="POST" action="{{ route('departments.destroy', $department) }}"
+                                        onsubmit="return confirm('Delete this department?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </div>
                             </td>
                         @endcan
                     </tr>
