@@ -63,7 +63,10 @@ class DepartmentController extends Controller
      */
     public function edit(Department $department)
     {
-        //
+        $branches = Branch::orderBy('name')->get();
+        $managers = User::permission('approve timesheets')->orderBy('name')->get();
+
+        return view('departments.edit', compact('department', 'branches', 'managers'));
     }
 
     /**
@@ -71,7 +74,20 @@ class DepartmentController extends Controller
      */
     public function update(Request $request, Department $department)
     {
-        //
+
+        $data = $request->validate([
+            'name' => [
+                'required', 'string', 'max:255',
+                Rule::unique('departments')->where('branch_id', $request->branch_id)->ignore($department),
+            ],
+            'branch_id' => ['nullable', 'exists:branches,id'],
+            'manager_id' => ['nullable', Rule::in(User::permission('approve timesheets')->pluck('id'))],
+            'description' => ['nullable', 'string'],
+        ]);
+
+        $department->update($data);
+
+        return redirect()->route('departments.index')->with('status', 'Department updated.');
     }
 
     /**
