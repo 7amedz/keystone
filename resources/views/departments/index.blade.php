@@ -3,7 +3,9 @@
 @section('title', 'Departments')
 
 @section('actions')
-    <a href="{{ route('departments.create') }}" class = "btn btn-primary">New Department</a>
+    @can('manage departments')
+        <a href="{{ route('departments.create') }}" class = "btn btn-primary">New Department</a>
+    @endcan
 @endsection
 
 @section('content')
@@ -33,7 +35,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="text-secondary">No departments yet.</td>
+                        <td colspan="4" class="text-secondary">No departments yet.</td>
                     </tr>
                 @endforelse
             </tbody>

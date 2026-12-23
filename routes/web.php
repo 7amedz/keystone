@@ -12,4 +12,11 @@ Route::get('/', function () {
 Auth::routes(['register' => false]);
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::resource('departments', DepartmentController::class)->except('show')->middleware('auth');
+
+Route::resource('departments', DepartmentController::class)
+    ->only(['index'])
+    ->middleware(['auth', 'can:view departments']);
+
+Route::resource('departments', DepartmentController::class)
+    ->except(['index', 'show'])
+    ->middleware(['auth', 'can:manage departments']);
