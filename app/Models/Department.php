@@ -24,4 +24,14 @@ class Department extends Model
         // explicit for clarity
         return $this->belongsTo(User::class, 'manager_id');
     }
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function projects()
+    {
+        return $this->hasMany(Project::class);
+    }
 }

@@ -25,3 +25,8 @@ Route::resource('departments', DepartmentController::class)
 Route::get('/branches', [BranchController::class, 'index'])
     ->name('branches.index')
     ->middleware(['auth', 'can:manage departments']);
+
+// Each module has its own file in routes/modules
+foreach (glob(__DIR__.'/modules/*.php') as $file) {
+    require $file;
+}
