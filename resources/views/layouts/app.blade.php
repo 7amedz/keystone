@@ -32,21 +32,32 @@
 
                 <div class="collapse navbar-collapse" id="sidebar-menu">
                     <ul class="navbar-nav pt-lg-3">
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                                href="{{ route('home') }}">
+                        <li class="nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('home') }}">
                                 <span class="nav-link-title">Dashboard</span>
                             </a>
                         </li>
 
                         @can('view departments')
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('departments.*') ? 'active' : '' }}"
-                                    href="{{ route('departments.index') }}">
+                            <li class="nav-item {{ request()->routeIs('departments.*') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('departments.index') }}">
                                     <span class="nav-link-title">Departments</span>
                                 </a>
                             </li>
                         @endcan
+
+                        @can('manage departments')
+                            <li class="nav-item {{ request()->routeIs('branches.*') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('branches.index') }}">
+                                    <span class="nav-link-title">Branches</span>
+                                </a>
+                            </li>
+                        @endcan
+
+                        {{-- Each module has its own file in layouts/menu --}}
+                        @foreach (['profile', 'employees', 'projects', 'tasks', 'attendance', 'timesheets', 'recruitment', 'internships', 'payroll', 'payslips', 'invoices', 'documents', 'events', 'announcements', 'reports', 'users'] as $menu)
+                            @includeIf('layouts.menu.' . $menu)
+                        @endforeach
                     </ul>
                 </div>
             </div>
@@ -61,7 +72,8 @@
                         <div class="nav-item dropdown">
                             <a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown"
                                 aria-label="Open user menu">
-                                <span class="avatar avatar-sm">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
+                                <span
+                                    class="avatar avatar-sm">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
                                 <div class="d-none d-xl-block ps-2">
                                     <div>{{ Auth::user()->name }}</div>
                                     <div class="mt-1 small text-secondary">{{ Auth::user()->email }}</div>

@@ -1,1 +1,6 @@
 @import "@tabler/core/dist/css/tabler.min.css";
+
+// The current page in the sidebar
+.navbar-vertical[data-bs-theme="dark"] {
+    --tblr-navbar-active-bg: var(--tblr-primary);
+}
