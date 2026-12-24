@@ -47,6 +47,14 @@
                                 </a>
                             </li>
                         @endcan
+
+                        @can('manage departments')
+                            <li class="nav-item {{ request()->routeIs('branches.*') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('branches.index') }}">
+                                    <span class="nav-link-title">Branches</span>
+                                </a>
+                            </li>
+                        @endcan
                     </ul>
                 </div>
             </div>

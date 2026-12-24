@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BranchController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
@@ -19,4 +20,8 @@ Route::resource('departments', DepartmentController::class)
 
 Route::resource('departments', DepartmentController::class)
     ->except(['index', 'show'])
+    ->middleware(['auth', 'can:manage departments']);
+
+Route::get('/branches', [BranchController::class, 'index'])
+    ->name('branches.index')
     ->middleware(['auth', 'can:manage departments']);
