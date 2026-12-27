@@ -9,6 +9,10 @@
 @endsection
 
 @section('content')
+    @error('department')
+        <div class="alert alert-danger" role="alert">{{ $message }}</div>
+    @enderror
+
     <div class="card">
         <table class="table table-vcenter card-table">
             <thead>

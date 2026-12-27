@@ -12,19 +12,16 @@ class DepartmentSeeder extends Seeder
      */
     public function run(): void
     {
-        $beirut = Branch::create(['name' => 'Beirut HQ', 'city' => 'Beirut']);
-        $tripoli = Branch::create(['name' => 'Tripoli Office', 'city' => 'Tripoli']);
+        $beirut = Branch::firstOrCreate(['name' => 'Beirut HQ'], ['city' => 'Beirut']);
+        $tripoli = Branch::firstOrCreate(['name' => 'Tripoli Office'], ['city' => 'Tripoli']);
 
-        $beirut->departments()->createMany([
-            ['name' => 'Human Resources'],
-            ['name' => 'Finance'],
-            ['name' => 'IT'],
-        ]);
+        foreach (['Human Resources', 'Finance', 'IT'] as $name) {
+            $beirut->departments()->firstOrCreate(['name' => $name]);
+        }
 
-        $tripoli->departments()->createMany([
-            ['name' => 'Sales'],
-            ['name' => 'Support'],
-        ]);
+        foreach (['Sales', 'Support'] as $name) {
+            $tripoli->departments()->firstOrCreate(['name' => $name]);
+        }
         //
     }
 }

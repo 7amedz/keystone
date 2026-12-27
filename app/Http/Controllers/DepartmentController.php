@@ -95,6 +95,10 @@ class DepartmentController extends Controller
      */
     public function destroy(Department $department)
     {
+        if ($department->users()->exists()) {
+            return back()->withErrors(['department' => 'This department still has people.']);
+        }
+
         $department->delete();
 
         return redirect()->route('departments.index')->with('status', 'Department deleted.');
