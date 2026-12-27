@@ -108,6 +108,20 @@ class DepartmentTest extends TestCase
         $this->assertModelMissing($department);
     }
 
+    public function test_department_with_people_cannot_be_deleted(): void
+    {
+        $department = Department::factory()->create();
+        User::factory()->create(['department_id' => $department->id]);
+
+        $this->actingAs($this->userWithRole('Admin'))
+            ->from(route('departments.index'))
+            ->followingRedirects()
+            ->delete(route('departments.destroy', $department))
+            ->assertSee('This department still has people.');
+
+        $this->assertModelExists($department);
+    }
+
     public function test_hr_cannot_delete_a_department(): void
     {
         $department = Department::factory()->create();
