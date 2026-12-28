@@ -3,7 +3,7 @@
 @section('title', 'Login to your account')
 
 @section('content')
-<form method="POST" action="{{ route('login') }}" autocomplete="off" novalidate>
+<form method="POST" action="{{ route('login') }}" novalidate>
     @csrf
 
     <div class="mb-3">
