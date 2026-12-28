@@ -19,6 +19,7 @@
                         <th>Places</th>
                         <th>Closes</th>
                         <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -36,10 +37,28 @@
                                     <span class="badge bg-secondary text-white">closed</span>
                                 @endif
                             </td>
+                            <td>
+                                <a href="{{ route('job-openings.edit', $jobOpening) }}"
+                                   class="btn btn-sm btn-primary">
+                                    Edit
+                                </a>
+
+                                <form action="{{ route('job-openings.destroy', $jobOpening) }}"
+                                      method="POST"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this job opening?')">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center">
+                            <td colspan="6" class="text-center">
                                 No job openings yet.
                             </td>
                         </tr>
