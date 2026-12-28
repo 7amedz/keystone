@@ -69,6 +69,23 @@
             <header class="navbar navbar-expand-md d-print-none">
                 <div class="container-xl">
                     <div class="navbar-nav flex-row ms-auto">
+                        @php($unreadCount = Auth::user()->unreadNotifications()->count())
+                        <div class="nav-item me-3">
+                            <a href="{{ route('notifications.index') }}" class="nav-link px-2"
+                                aria-label="Notifications">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="icon" aria-hidden="true">
+                                    <path
+                                        d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />
+                                    <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+                                </svg>
+                                @if ($unreadCount > 0)
+                                    <span class="badge bg-red text-red-fg ms-1">{{ $unreadCount }}</span>
+                                @endif
+                            </a>
+                        </div>
+
                         <div class="nav-item dropdown">
                             <a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown"
                                 aria-label="Open user menu">
