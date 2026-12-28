@@ -4,3 +4,8 @@
 .navbar-vertical[data-bs-theme="dark"] {
     --tblr-navbar-active-bg: var(--tblr-primary);
 }
+
+// On a phone, a wide table scrolls inside its card
+.card:has(> .table) {
+    overflow-x: auto;
+}
