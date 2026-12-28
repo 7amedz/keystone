@@ -1,7 +1,8 @@
 <?php
-namespace Database\Factories;
-use App\Models\Department;
 
+namespace Database\Factories;
+
+use App\Models\Department;
 use App\Models\JobOpening;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -15,16 +16,15 @@ class JobOpeningFactory extends Factory
      *
      * @return array<string, mixed>
      */
-
     public function definition(): array
-{
-    return [
-        'title' => fake()->jobTitle(),
-        'description' => fake()->paragraph(),
-        'department_id' => Department::factory(),
-        'openings' => 1,
-        'closes_at' => now()->addMonth(),
-        'status' => 'open',
-    ];
-}
+    {
+        return [
+            'title' => fake()->jobTitle(),
+            'description' => fake()->paragraph(),
+            'department_id' => Department::factory(),
+            'openings' => 1,
+            'closes_at' => now()->addMonth(),
+            'status' => 'open',
+        ];
+    }
 }

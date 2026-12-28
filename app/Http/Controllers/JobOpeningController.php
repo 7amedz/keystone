@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\JobOpening;
 use App\Models\Department;
+use App\Models\JobOpening;
 use Illuminate\Http\Request;
 
 class JobOpeningController extends Controller
@@ -32,7 +32,7 @@ class JobOpeningController extends Controller
             'department_id' => 'nullable|exists:departments,id',
             'openings' => 'required|integer|min:1',
             'closes_at' => 'nullable|date',
-            'status' => 'required|in:' . implode(',', JobOpening::STATUSES),
+            'status' => 'required|in:'.implode(',', JobOpening::STATUSES),
         ]);
 
         JobOpening::create($validated);
@@ -62,7 +62,7 @@ class JobOpeningController extends Controller
             'department_id' => 'nullable|exists:departments,id',
             'openings' => 'required|integer|min:1',
             'closes_at' => 'nullable|date',
-            'status' => 'required|in:' . implode(',', JobOpening::STATUSES),
+            'status' => 'required|in:'.implode(',', JobOpening::STATUSES),
         ]);
 
         $jobOpening->update($validated);
